@@ -5,18 +5,15 @@ var path = require('path');
 var cookieParser = require('cookie-parser');
 var logger = require('morgan');
 var methodOverride = require('method-override');
-var mongoose = require('mongoose');
+var connectDB = require('./config/db');
 
 var indexRouter = require('./routes/index');
 var gigsRouter = require('./routes/gigs');
 
 var app = express();
 
-// connect to mongodb (uri comes from .env)
-var mongoURI = process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/giglink';
-mongoose.connect(mongoURI)
-  .then(() => console.log('Connected to MongoDB'))
-  .catch(err => console.error('MongoDB connection error:', err.message));
+// connect to mongodb
+connectDB();
 
 // view engine setup
 app.set('views', path.join(__dirname, 'views'));
