@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { GigService } from '../../services/gig';
+import { AuthService } from '../../services/auth';
 
 @Component({
   selector: 'app-gig-detail',
@@ -15,7 +16,9 @@ export class GigDetail implements OnInit {
 
   constructor(
     private route: ActivatedRoute,
-    private gigService: GigService
+    private router: Router,
+    private gigService: GigService,
+    public authService: AuthService
   ) {}
 
   ngOnInit(): void {
@@ -32,5 +35,20 @@ export class GigDetail implements OnInit {
         }
       });
     }
+  }
+
+  deleteGig(): void {
+    if (!this.gig || !confirm('Are you sure you want to delete this gig?')) {
+      return;
+    }
+
+    this.gigService.deleteGig(this.gig._id).subscribe({
+      next: () => {
+        this.router.navigate(['/gigs']);
+      },
+      error: (err: any) => {
+        this.error = err.error?.message || 'Could not delete gig.';
+      }
+    });
   }
 }

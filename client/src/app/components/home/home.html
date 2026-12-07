@@ -3,7 +3,13 @@
     <h1>Find your next <span class="hl">gig</span>. Hire local <span class="hl">talent</span>.</h1>
     <p>GigLink is a simple job board for posting and finding short-term work in your area, from moving help to web design and tutoring.</p>
     <div class="hero-actions">
-      <a routerLink="/gigs" class="btn btn-primary">
+      <a *ngIf="authService.isLoggedIn()" routerLink="/gigs/new" class="btn btn-primary">
+        <i class="fa-solid fa-plus"></i> Post a Gig
+      </a>
+      <a *ngIf="!authService.isLoggedIn()" routerLink="/login" class="btn btn-primary">
+        <i class="fa-solid fa-right-to-bracket"></i> Login to Post a Gig
+      </a>
+      <a routerLink="/gigs" class="btn btn-ghost">
         <i class="fa-solid fa-briefcase"></i> Browse Gigs
       </a>
     </div>
@@ -37,11 +43,9 @@
     <div *ngIf="loading" class="empty">
       <p>Loading gigs...</p>
     </div>
-
     <div *ngIf="!loading && latestGigs.length === 0" class="empty">
       <p>No gigs posted yet.</p>
     </div>
-
     <div *ngIf="!loading && latestGigs.length > 0" class="grid">
       <div class="card" *ngFor="let gig of latestGigs">
         <span class="badge">{{ gig.category }}</span>

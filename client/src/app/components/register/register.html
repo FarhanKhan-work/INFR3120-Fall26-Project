@@ -1,0 +1,35 @@
+<section class="section">
+  <div class="container auth-wrap">
+    <h1 style="text-align:center;">Create Account</h1>
+    <p class="sub" style="text-align:center;">Register a GigLink account to post and manage local gigs.</p>
+
+    <div *ngIf="error" class="alert">{{ error }}</div>
+
+    <div class="form-card">
+      <form (ngSubmit)="onSubmit()">
+        <div class="field">
+          <label for="name">Full Name</label>
+          <input type="text" id="name" name="name" [(ngModel)]="name" placeholder="e.g. Musawer Beissed" required>
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" [(ngModel)]="email" placeholder="you@example.com" required>
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" [(ngModel)]="password" placeholder="At least 6 characters" required minlength="6">
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary" [disabled]="loading">
+            <i class="fa-solid fa-user-plus"></i> {{ loading ? 'Creating account...' : 'Register' }}
+          </button>
+          <a routerLink="/login" class="btn btn-ghost">Back to Login</a>
+        </div>
+      </form>
+
+      <p style="margin-top:20px; margin-bottom:0; color:var(--muted); font-size:0.92rem;">
+        Already have an account? <a routerLink="/login">Login here</a>
+      </p>
+    </div>
+  </div>
+</section>

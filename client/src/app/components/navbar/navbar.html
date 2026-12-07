@@ -4,7 +4,20 @@
     <div class="nav-links">
       <a routerLink="/" class="btn btn-ghost btn-sm">Home</a>
       <a routerLink="/gigs" class="btn btn-ghost btn-sm">Browse Gigs</a>
-      <a routerLink="/login" class="btn btn-primary btn-sm">Login</a>
+      <!-- Logged out: only show Login -->
+      <a *ngIf="!authService.isLoggedIn()" routerLink="/login" class="btn btn-primary btn-sm">
+        <i class="fa-solid fa-right-to-bracket"></i> Login
+      </a>
+      <!-- Logged in: show Post a Gig, user name, and Logout -->
+      <ng-container *ngIf="authService.isLoggedIn()">
+        <a routerLink="/gigs/new" class="btn btn-primary btn-sm">
+          <i class="fa-solid fa-plus"></i> Post a Gig
+        </a>
+        <span class="nav-user">Hi, {{ authService.getUser()?.name }}</span>
+        <button type="button" (click)="logout()" class="btn btn-danger btn-sm">
+          <i class="fa-solid fa-right-from-bracket"></i> Logout
+        </button>
+      </ng-container>
     </div>
   </div>
 </nav>

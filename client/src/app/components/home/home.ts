@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { GigService } from '../../services/gig';
+import { AuthService } from '../../services/auth';
 
 @Component({
   selector: 'app-home',
@@ -10,11 +11,8 @@ import { GigService } from '../../services/gig';
 export class Home implements OnInit {
   latestGigs: any[] = [];
   loading = true;
-
-  constructor(private gigService: GigService) {}
-
+  constructor(private gigService: GigService, public authService: AuthService) {}
   ngOnInit(): void {
-    // get the 3 most recent gigs
     this.gigService.getGigs().subscribe({
       next: (data: any[]) => {
         this.latestGigs = data.slice(0, 3);

@@ -1,0 +1,50 @@
+<section class="section">
+  <div class="container form-wrap">
+    <h1 style="text-align:center;">Edit Gig</h1>
+    <p class="sub" style="text-align:center;">Update the gig details below.</p>
+
+    <div *ngIf="loading" class="empty">
+      <p>Loading gig...</p>
+    </div>
+
+    <div *ngIf="error" class="alert">{{ error }}</div>
+
+    <div *ngIf="!loading" class="form-card">
+      <form (ngSubmit)="onSubmit()">
+        <div class="field">
+          <label for="title">Gig title</label>
+          <input type="text" id="title" name="title" [(ngModel)]="gig.title" required>
+        </div>
+        <div class="field">
+          <label for="category">Category</label>
+          <select id="category" name="category" [(ngModel)]="gig.category" required>
+            <option *ngFor="let c of categories" [value]="c">{{ c }}</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="location">Location</label>
+          <input type="text" id="location" name="location" [(ngModel)]="gig.location" required>
+        </div>
+        <div class="field">
+          <label for="budget">Budget ($)</label>
+          <input type="number" id="budget" name="budget" [(ngModel)]="gig.budget" min="0" step="1" required>
+        </div>
+        <div class="field">
+          <label for="description">Description</label>
+          <textarea id="description" name="description" [(ngModel)]="gig.description" required></textarea>
+        </div>
+        <div class="field">
+          <label for="postedBy">Posted by</label>
+          <input type="text" id="postedBy" name="postedBy" [(ngModel)]="gig.postedBy" required>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary" [disabled]="saving">
+            {{ saving ? 'Saving...' : 'Save Changes' }}
+          </button>
+          <a [routerLink]="['/gigs', gigId]" class="btn btn-ghost">Cancel</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>

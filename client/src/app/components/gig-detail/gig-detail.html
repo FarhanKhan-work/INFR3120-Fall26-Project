@@ -22,6 +22,15 @@
 
       <p class="label" style="margin-top:18px;">Posted</p>
       <p style="margin-top:6px;">{{ gig.createdAt | date:'mediumDate' }}</p>
+      <!-- Only logged in users can Edit or Delete -->
+      <div *ngIf="authService.isLoggedIn()" class="card-actions" style="margin-top:24px;">
+        <a [routerLink]="['/gigs', gig._id, 'edit']" class="btn btn-primary btn-sm">
+          <i class="fa-solid fa-pen-to-square"></i> Edit
+        </a>
+        <button type="button" (click)="deleteGig()" class="btn btn-danger btn-sm">
+          <i class="fa-solid fa-trash"></i> Delete
+        </button>
+      </div>
     </div>
   </div>
 </section>
