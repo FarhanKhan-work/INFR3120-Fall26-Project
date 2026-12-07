@@ -44,13 +44,12 @@ Frontend (Angular):
 The real .env with the MongoDB password and JWT secret is not pushed to github, its in .gitignore. Only .env.example is in the repo.
 
 ## Who did what
-
 Part 1:
 - Farhan: Express setup, full crud, database, deployment
 - Musawer: project idea and documentation
 - Hamza: testing and video presentation
 
 Part 2:
-- Musawer: User model, db config refactor, auth & protected API routes (JWT/bcrypt), Angular frontend (client/), search/filter, team logo, Render and Netlify deployment
-- Farhan: MongoDB Atlas database management/credentials, backend API and CORS testing, reviewing gig routes integration
+- Musawer: User model, db config refactor, auth & protected API routes (JWT/bcrypt), Angular frontend (client/), search/filter
+- Farhan: MongoDB Atlas database management/credentials, backend API and CORS testing, reviewing gig routes integration, team logo, Render and Netlify deployment
 - Hamza: testing register/login/logout and protected edit/delete flows, UI and layout checks, slide deck and video presentation
