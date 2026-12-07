@@ -1,0 +1,31 @@
+<section class="section">
+  <div class="container">
+    <div class="page-head">
+      <h1>Browse Gigs</h1>
+    </div>
+
+    <div *ngIf="error" class="alert">{{ error }}</div>
+
+    <div *ngIf="loading" class="empty">
+      <p>Loading gigs...</p>
+    </div>
+
+    <div *ngIf="!loading && !error && gigs.length === 0" class="empty">
+      <p>No gigs posted yet.</p>
+    </div>
+
+    <div *ngIf="!loading && gigs.length > 0" class="grid">
+      <div class="card" *ngFor="let gig of gigs">
+        <span class="badge">{{ gig.category }}</span>
+        <h3 style="margin-top:10px;">{{ gig.title }}</h3>
+        <div class="meta">{{ gig.location }} &middot; <span class="budget">${{ gig.budget }}</span></div>
+        <p class="desc">
+          {{ gig.description.length > 110 ? (gig.description | slice:0:110) + '...' : gig.description }}
+        </p>
+        <div class="card-actions">
+          <a [routerLink]="['/gigs', gig._id]" class="btn btn-ghost btn-sm">View</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

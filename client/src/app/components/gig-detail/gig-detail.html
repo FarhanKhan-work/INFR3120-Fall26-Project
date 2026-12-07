@@ -1,0 +1,27 @@
+<section class="section">
+  <div class="container detail">
+    <a routerLink="/gigs" class="btn btn-ghost btn-sm">&larr; Back to gigs</a>
+
+    <div *ngIf="loading" class="empty">
+      <p>Loading gig...</p>
+    </div>
+
+    <div *ngIf="error" class="alert" style="margin-top:16px;">{{ error }}</div>
+
+    <div *ngIf="!loading && gig" class="block" style="margin-top:16px;">
+      <span class="badge">{{ gig.category }}</span>
+      <h1 style="margin:12px 0 0;">{{ gig.title }}</h1>
+      <div class="meta-row">
+        <span class="badge">{{ gig.location }}</span>
+        <span class="badge">Budget: ${{ gig.budget }}</span>
+        <span class="badge">By {{ gig.postedBy }}</span>
+      </div>
+
+      <p class="label">Description</p>
+      <p style="margin-top:6px;">{{ gig.description }}</p>
+
+      <p class="label" style="margin-top:18px;">Posted</p>
+      <p style="margin-top:6px;">{{ gig.createdAt | date:'mediumDate' }}</p>
+    </div>
+  </div>
+</section>

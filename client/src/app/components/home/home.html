@@ -1,0 +1,63 @@
+<section class="hero">
+  <div class="container">
+    <h1>Find your next <span class="hl">gig</span>. Hire local <span class="hl">talent</span>.</h1>
+    <p>GigLink is a simple job board for posting and finding short-term work in your area, from moving help to web design and tutoring.</p>
+    <div class="hero-actions">
+      <a routerLink="/gigs" class="btn btn-primary">
+        <i class="fa-solid fa-briefcase"></i> Browse Gigs
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="features">
+      <div class="feature">
+        <h3><i class="fa-solid fa-bolt"></i> Post in seconds</h3>
+        <p>Sign in, add a title, budget, and description, and your gig goes live on the board right away.</p>
+      </div>
+      <div class="feature">
+        <h3><i class="fa-solid fa-location-dot"></i> Browse local work</h3>
+        <p>View every open gig in one place, sorted newest first, with budget and location up front.</p>
+      </div>
+      <div class="feature">
+        <h3><i class="fa-solid fa-shield-halved"></i> Protected management</h3>
+        <p>Account login keeps gig updates and deletions protected while anyone can browse open listings.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <h2>Latest gigs</h2>
+    <p class="sub">The newest work posted on GigLink.</p>
+
+    <div *ngIf="loading" class="empty">
+      <p>Loading gigs...</p>
+    </div>
+
+    <div *ngIf="!loading && latestGigs.length === 0" class="empty">
+      <p>No gigs posted yet.</p>
+    </div>
+
+    <div *ngIf="!loading && latestGigs.length > 0" class="grid">
+      <div class="card" *ngFor="let gig of latestGigs">
+        <span class="badge">{{ gig.category }}</span>
+        <h3 style="margin-top:10px;">{{ gig.title }}</h3>
+        <div class="meta">{{ gig.location }} &middot; <span class="budget">${{ gig.budget }}</span></div>
+        <p class="desc">
+          {{ gig.description.length > 100 ? (gig.description | slice:0:100) + '...' : gig.description }}
+        </p>
+        <div class="card-actions">
+          <a [routerLink]="['/gigs', gig._id]" class="btn btn-ghost btn-sm">View</a>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:20px;" *ngIf="latestGigs.length > 0">
+      <a routerLink="/gigs" class="btn btn-ghost">See all gigs</a>
+    </div>
+  </div>
+</section>
