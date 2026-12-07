@@ -27,7 +27,7 @@ import { FormsModule } from '@angular/forms';
     GigEdit
   ],
   imports: [BrowserModule, AppRoutingModule, FormsModule],
-  providers: [provideBrowserGlobalErrorListeners()],
+  providers: [provideBrowserGlobalErrorListeners(), provideHttpClient()],
   bootstrap: [App]
 })
 export class AppModule { }

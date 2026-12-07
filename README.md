@@ -5,7 +5,7 @@ GigLink is a gig board where people can post small local jobs (moving help, web 
 
 ## Live links
 - Backend API (Render): https://giglink-backend-tocg.onrender.com/
-- Frontend (Netlify): (adding link after deploy)
+- Frontend (Netlify): https://giglink-infr3120.netlify.app/
 - Database: MongoDB Atlas
 
 ## What we added in Part 2
