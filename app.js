@@ -11,6 +11,7 @@ var connectDB = require('./config/db');
 var indexRouter = require('./routes/index');
 var gigsRouter = require('./routes/gigs');
 var apiAuthRouter = require('./routes/apiAuth');
+var apiGigsRouter = require('./routes/apiGigs');
 
 var app = express();
 
@@ -35,6 +36,7 @@ app.use(express.static(path.join(__dirname, 'public')));
 app.use('/', indexRouter);
 app.use('/gigs', gigsRouter);
 app.use('/api/auth', apiAuthRouter);
+app.use('/api/gigs', apiGigsRouter);
 
 // catch 404 and forward to error handler
 app.use(function(req, res, next) {
