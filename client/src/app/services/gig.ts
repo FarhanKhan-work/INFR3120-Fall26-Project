@@ -7,11 +7,14 @@ import { AuthService } from './auth';
   providedIn: 'root'
 })
 export class GigService {
-  private apiUrl = 'http://localhost:3000/api/gigs';
+  // use local server during dev and Render backend when deployed
+  private apiUrl = window.location.hostname === 'localhost'
+    ? 'http://localhost:3000/api/gigs'
+    : 'https://giglink-backend-tocg.onrender.com/api/gigs';
 
   constructor(private http: HttpClient, private authService: AuthService) {}
 
-  // attach jwt token for protected requests
+  // attach jwt token header for protected create, update, and delete calls
   private getAuthHeaders(): HttpHeaders {
     const token = this.authService.getToken();
     return new HttpHeaders({

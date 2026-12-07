@@ -6,11 +6,14 @@ import { Observable, tap } from 'rxjs';
   providedIn: 'root'
 })
 export class AuthService {
-  // backend auth api url
-  private apiUrl = 'http://localhost:3000/api/auth';
+  // use local server during dev and Render backend when deployed
+  private apiUrl = window.location.hostname === 'localhost'
+    ? 'http://localhost:3000/api/auth'
+    : 'https://giglink-backend-tocg.onrender.com/api/auth';
 
   constructor(private http: HttpClient) {}
-
+  
+  // register new account and store jwt token
   register(name: string, email: string, password: string): Observable<any> {
     return this.http.post<any>(`${this.apiUrl}/register`, { name, email, password }).pipe(
       tap((res: any) => {
@@ -21,6 +24,7 @@ export class AuthService {
       })
     );
   }
+  // login existing account and store jwt token
   login(email: string, password: string): Observable<any> {
     return this.http.post<any>(`${this.apiUrl}/login`, { email, password }).pipe(
       tap((res: any) => {
@@ -31,6 +35,7 @@ export class AuthService {
       })
     );
   }
+  // clear saved token and user data
   logout(): void {
     localStorage.removeItem('token');
     localStorage.removeItem('user');

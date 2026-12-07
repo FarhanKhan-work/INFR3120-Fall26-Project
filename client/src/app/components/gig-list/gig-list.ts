@@ -10,6 +10,9 @@ import { AuthService } from '../../services/auth';
 })
 export class GigList implements OnInit {
   gigs: any[] = [];
+  searchText = '';
+  selectedCategory = 'All';
+  categories = ['All', 'Moving & Labour', 'Web & Tech', 'Cleaning', 'Tutoring', 'Delivery', 'Events', 'Other'];
   loading = true;
   error = '';
   constructor(private gigService: GigService, public authService: AuthService) {}
@@ -17,6 +20,20 @@ export class GigList implements OnInit {
   ngOnInit(): void {
     this.loadGigs();
   }
+
+  // filter gigs by category and search keyword
+  get filteredGigs(): any[] {
+    return this.gigs.filter(gig => {
+      const matchesCategory = this.selectedCategory === 'All' || gig.category === this.selectedCategory;
+      const query = this.searchText.trim().toLowerCase();
+      const matchesSearch = !query ||
+        gig.title.toLowerCase().includes(query) ||
+        gig.location.toLowerCase().includes(query) ||
+        gig.description.toLowerCase().includes(query);
+      return matchesCategory && matchesSearch;
+    });
+  }
+
   loadGigs(): void {
     this.loading = true;
     this.gigService.getGigs().subscribe({
@@ -24,8 +41,7 @@ export class GigList implements OnInit {
         this.gigs = data;
         this.loading = false;
       },
-      error: (err: any) => {
-        console.log('error:', err);
+      error: () => {
         this.error = 'Could not load gigs from server.';
         this.loading = false;
       }

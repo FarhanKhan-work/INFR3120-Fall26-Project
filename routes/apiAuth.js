@@ -30,7 +30,6 @@ router.post('/register', async (req, res) => {
       password: hashedPassword
     });
     await newUser.save();
-    console.log('registered user:', newUser.email);
     const token = jwt.sign(
       { id: newUser._id, name: newUser.name, email: newUser.email },
       JWT_SECRET,
